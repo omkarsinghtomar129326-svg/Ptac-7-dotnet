@@ -1,0 +1,35 @@
+@model Practical7_CourseFeedback.Models.CourseFeedback
+@{
+    ViewData["Title"] = "Feedback";
+    var entries = ViewBag.Entries as List<Practical7_CourseFeedback.Models.CourseFeedback>
+                  ?? new List<Practical7_CourseFeedback.Models.CourseFeedback>();
+}
+
+<h2>Course Feedback</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<partial name="_FeedbackForm" model="Model" />
+
+<hr />
+<h4>Submitted Feedback</h4>
+
+@if (entries.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead><tr><th>Student</th><th>Course</th><th>Comments</th><th>Rating</th></tr></thead>
+        <tbody>
+        @foreach (var e in entries)
+        {
+            <tr><td>@e.StudentName</td><td>@e.Course</td><td>@e.Comments</td><td>@e.Rating / 5</td></tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No feedback submitted yet.</p>
+}
